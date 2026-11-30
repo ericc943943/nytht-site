@@ -556,3 +556,6 @@ main section.quick{padding-block:0}
 
 /* 首頁堂主照片：直式照片放進 4:3 框，畫面偏上 */
 .ph[data-label="堂主簡介"] img{object-position:50% 20%}
+
+/* 首頁金母照片：直式照片放進 4:3 框，臉完整露出 */
+.ph[data-label="瑤池金母"] img{object-position:50% 28%}

@@ -6,6 +6,7 @@ src = open(os.path.join(HERE, "build3.py")).read()
 # 首頁的堂主簡介、本堂設施卡片改用原文
 import importlib.util
 spec = importlib.util.spec_from_file_location("content", os.path.join(HERE, "content.py")); C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
+src = src.replace('{sec("本堂設施", "Facilities")}\n  {floorplan_html("halls.html")}', '{sec("各殿位置", "Temple Layout")}\n  {floorplan_html("halls.html")}\n  <p style="margin-top:14px"><a href="visit.html">{L("各殿位置 》》", "Temple layout 》》")}</a></p>')
 src = src.replace('{P(*MASTER[0])}', '{P(C.MASTER[0], MASTER[0][1])}')
 src = src.replace('{B(dz,de,"p","muted")}<span class="more"', '{B(C.HALLS_TEXT[k].split(chr(10))[0], de, "p", "muted")}<span class="more"')
 # 樓層示意圖（首頁、本堂設施頁共用）。左右＝信眾面向神明；文昌帝君殿一格切成上下兩半，下半是殿前供桌（月老）；五路財神殿同樣切半，下半是殿前的祭改處
@@ -173,14 +174,25 @@ def hall_block(k):
     <div><div class="prose">{zh_en("<p>"+br(C.HALLS_TEXT[k])+"</p>", "<p>"+de+"</p>")}</div>
       {deity_html(k)}{extra}</div></article>"""
 FLOORS = [(1,"一樓","First Floor",["main","wenchang","caishen"]),(2,"二樓","Second Floor",["taisui"]),(3,"三樓","Third Floor",["sanqing"])]
-page("halls.html", "本堂設施", "紐約花蓮慈惠堂本堂設施：一樓大殿、五路財神殿、文昌帝君殿，二樓太歲殿，三樓三清殿。", f'''
-{pagehead("供奉神明","Deities","本堂設施","Facilities")}
+page("halls.html", "各殿神明", "紐約花蓮慈惠堂各殿神明：一樓大殿、文昌帝君殿、五路財神殿，二樓太歲殿，三樓三清殿。", f'''
+{pagehead("供奉神明","Deities","各殿神明","Halls & Deities")}
 <section class="gutter"><div class="container">
-  {floorplan_html()}
   {"".join(f'<div class="floorsec" id="f{n}"><h2 class="floorhead">{L(z,e)}</h2>' + "".join(hall_block(k) for k in ks) + "</div>" for n,z,e,ks in FLOORS)}
+  <p class="pagelink"><a href="visit.html">{L("各殿位置與參拜順序 》》","Temple layout & order of worship 》》")}</a></p>
 </div></section>
 {BAND}
 ''', lunar=True)
+
+# ---------------------------------------------------------------- 各殿位置（樓層平面圖＋參拜順序）
+page("visit.html", "各殿位置", "紐約花蓮慈惠堂各殿位置與參拜順序：樓層平面圖，一樓大殿、文昌帝君殿、五路財神殿，二樓太歲殿，三樓三清殿。", f'''
+{pagehead("供奉神明","Deities","各殿位置","Temple Layout")}
+<section class="gutter"><div class="container">
+  <p class="muted" style="margin:0 0 16px">{L("點平面圖上的殿名可以看該殿介紹；按「參拜順序」會顯示參拜路線。","Tap a hall on the plan to read about it; press “Order of worship” to show the route.")}</p>
+  {floorplan_html("halls.html")}
+  <p class="pagelink"><a href="halls.html">{L("各殿神明 》》","Halls & Deities 》》")}</a></p>
+</div></section>
+{BAND}
+''')
 
 # ---------------------------------------------------------------- 年度行事
 page("calendar.html", "年度行事", "紐約花蓮慈惠堂年度行事。", f'''
@@ -215,8 +227,8 @@ FAQ = [
    '本堂在皇后區大學點，地址是 <span data-address></span>，地圖和交通方式都整理在<a href="contact.html">聯絡資訊</a>。<br>堂裡沒有自己的停車場，開車來的話，麻煩停在附近的路邊。',
    'We are in College Point, Queens, at <span data-address></span>. You will find a map on our <a href="contact.html">Contact &amp; Directions</a> page.<br>We do not have our own parking lot, so if you drive, please park on the street nearby.'),
   ("第一次到慈惠堂參拜，請問該怎麼拜？", "It's my first visit and I'm not sure what to do.",
-   '別擔心，照著順序走就可以了。<br>進門後先到祭改處左側取三枝香、點香，接著依序參拜大殿、文昌帝君殿、五路財神殿。從出口出去後，在外廊主爐和前庭天公爐各插一枝香，再回到室內，上二樓太歲殿、三樓三清殿參拜，最後一枝香插在三樓外廊的香爐。<br>全程一共三枝香，記得右側入口進、左側出口出。<a href="halls.html">參拜順序</a>有圖可以對照。',
-   'Don\'t worry — just follow the route. Take three incense sticks to the left of the Jigai desk and light them, then pay respects in the Main Hall, the Hall of Wenchang and the Hall of the Five Wealth Gods. Leave by the exit and place one stick each in the main burner on the veranda and the Heaven burner in the front yard. Come back inside, go up to the Tai Sui Hall on the second floor and the Hall of the Three Pure Ones on the third, and place your last stick in the burner on the third-floor veranda.<br>That is three sticks in all; enter on the right and exit on the left. Our <a href="halls.html">order of worship</a> has a floor plan you can follow.'),
+   '別擔心，照著順序走就可以了。<br>進門後先到祭改處左側取三枝香、點香，接著依序參拜大殿、文昌帝君殿、五路財神殿。從出口出去後，在外廊主爐和前庭天公爐各插一枝香，再回到室內，上二樓太歲殿、三樓三清殿參拜，最後一枝香插在三樓外廊的香爐。<br>全程一共三枝香，記得右側入口進、左側出口出。<a href="visit.html#參拜順序">參拜順序</a>有圖可以對照。',
+   'Don\'t worry — just follow the route. Take three incense sticks to the left of the Jigai desk and light them, then pay respects in the Main Hall, the Hall of Wenchang and the Hall of the Five Wealth Gods. Leave by the exit and place one stick each in the main burner on the veranda and the Heaven burner in the front yard. Come back inside, go up to the Tai Sui Hall on the second floor and the Hall of the Three Pure Ones on the third, and place your last stick in the burner on the third-floor veranda.<br>That is three sticks in all; enter on the right and exit on the left. Our <a href="visit.html#參拜順序">order of worship</a> has a floor plan you can follow.'),
   ("請問參拜需要自己準備香、供品或金紙嗎？", "Do I need to bring incense, offerings or joss paper?",
    "香不用帶，堂裡免費提供，在祭改處左側就可以取用。<br>供品和鮮花可以自己準備，供品建議以素菜為主，拜完之後建議帶回家。<br>金紙可以在櫃檯購買。",
    "No need to bring incense — it is free, and you can pick it up to the left of the Jigai desk.<br>You are welcome to bring your own offerings and flowers. We suggest vegetarian food for offerings, and taking them home afterwards.<br>Joss paper is available at the front desk."),

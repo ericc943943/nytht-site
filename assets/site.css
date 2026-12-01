@@ -559,3 +559,6 @@ main section.quick{padding-block:0}
 
 /* 首頁金母照片：直式照片放進 4:3 框，臉完整露出 */
 .ph[data-label="瑤池金母"] img{object-position:50% 28%}
+
+/* 頁尾「下一頁」小連結 */
+.pagelink{margin-top:32px;text-align:right;font-weight:600}

@@ -73,7 +73,8 @@ const NAV = [
   ]],
   [null, "供奉神明", "Deities", [
     ["deity.html", "主神簡介", "Principal Deity"],
-    ["halls.html", "本堂設施", "Facilities"],
+    ["halls.html", "各殿神明", "Halls & Deities"],
+    ["visit.html", "各殿位置", "Temple Layout"],
   ]],
   [null, "點燈法會", "Lamps & Ceremonies", [
     ["lamps.html", "點燈祈福", "Lamp Lighting"],
@@ -258,6 +259,9 @@ document.addEventListener("DOMContentLoaded", ()=>{
   document.querySelectorAll(".fp-routebtn").forEach(b=>b.addEventListener("click",()=>{
     const w=b.closest(".fp-wrap"); const on=w.classList.toggle("nums"); b.setAttribute("aria-pressed", on);
   }));
+  /* 網址帶 #參拜順序（或 #order）時，直接顯示參拜順序 */
+  const hs=decodeURIComponent(location.hash.slice(1));
+  if(hs==="參拜順序"||hs==="order"){ const w=document.querySelector(".fp-wrap"); if(w){ w.classList.add("nums"); const b=w.querySelector(".fp-routebtn"); if(b) b.setAttribute("aria-pressed","true"); w.scrollIntoView({block:"start"}); } }
   wireImages(); renderToday(); renderUpcoming(); renderCalendar(); renderTaisui(); bottomBar();
 });
 document.addEventListener("langchange", ()=>{ renderToday(); renderUpcoming(); renderCalendar(); });

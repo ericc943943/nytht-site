@@ -155,6 +155,58 @@ page("lamps.html", "點燈祈福", "紐約花蓮慈惠堂點燈祈福：光明�
 </div></section>
 ''')
 
+# ---------------------------------------------------------------- 禮斗法會（春、秋兩季共用一頁；日期每年不同，寫在報名系統）
+LIDOU = [
+ ("什麼是禮斗", "What is Li Dou?", [
+  ("拜斗一般又稱為禮斗法會，也就是拜請五斗星君，祈求星君消災解厄、植福保泰。五斗星君是東、南、西、北、中五方斗宿的總稱。",
+   "Bai Dou, also called the Li Dou ceremony, is a rite of worship to the Star Lords of the Five Dippers, asking them to dispel misfortune and bring blessings and peace. The Five Dippers are the star mansions of the east, south, west, north and center."),
+  ("五斗星君是道教所敬奉的五尊神祇，源於世人對星宿的崇拜，與人的生死禍福相關。相傳東斗星君主掌記算、護命；南斗星君主掌渡人、延壽；西斗星君主掌記名、護身；北斗星君主掌解厄、延生；中斗星君主掌保命。",
+   "The Star Lords of the Five Dippers are five deities revered in Taoism, rooted in the ancient reverence for the stars and closely tied to life, fortune and well-being. Tradition holds that the Eastern Dipper keeps the reckoning of one's years and protects life; the Southern Dipper guides people across and extends life; the Western Dipper records names and protects the body; the Northern Dipper releases hardships and prolongs life; and the Central Dipper safeguards life."),
+ ]),
+ ("禮斗的由來", "Origins", [
+  ("拜斗的信仰源於漢朝。根據《北斗星君賜福真經》及《南斗星君延壽真經》的記載，太上老君於漢桓帝時，先後將這兩部真經傳授給張道陵天師，張天師再教世人誦念，以求罪消業滅、增福壽。",
+   "Dipper worship dates back to the Han dynasty. According to the Scripture of Blessings of the Northern Dipper and the Scripture of Longevity of the Southern Dipper, Taishang Laojun passed these two scriptures to the Celestial Master Zhang Daoling during the reign of Emperor Huan of Han, and Zhang taught people to recite them to dissolve past wrongs and gain blessings and long life."),
+  ("「南斗註生，北斗註死」，南北斗二星君都是掌管人命生死壽夭、富貴吉凶的主要星神，所以古人消災、祈福、治病、延生，常向南北斗祈祭。",
+   "As the saying goes, “the Southern Dipper records birth, the Northern Dipper records the end.” The Star Lords of the Southern and Northern Dippers watch over the span of life and its fortunes, so since ancient times people have prayed to them to dispel misfortune, seek blessings, recover from illness and extend life."),
+  ("一般廟宇為廣開方便、普渡濟世，大都在春、秋兩季為眾善信舉行集體的禮斗法會，也就是民間俗稱的「拜斗」。",
+   "To serve as many people as possible, temples usually hold a group Li Dou ceremony for the faithful in spring and in autumn — what is commonly called “Bai Dou.”"),
+ ]),
+ ("禮斗的意義", "Meaning", [
+  ("古有語云：「未有註生先註死。」世人的宿命在因果輪迴中早已形成定象，隨著宿命逐步顯現際遇。",
+   "An old saying goes: “Before one's birth is recorded, one's end is already recorded.” Each person's destiny has long taken shape through cause and effect and the cycle of rebirth, and life's circumstances unfold according to it."),
+  ("道家安星祭罡、祈禳禮斗，是依每個人的生辰八字安斗點燈，藉由科儀安定本命、延續光明，轉化命盤中的厄象；同時也讓參加者的祖先、冤親得以離苦得樂、領取功德文憑，冥陽兩利。",
+   "In the Taoist Li Dou rite, a Dou lamp is set up and lit according to each participant's birth date and time. Through the ceremony one's life star is steadied, its light carried forward, and difficulties in one's chart are transformed. The participants' ancestors and those they have wronged also receive merit and are relieved of suffering — a blessing to both the living and the departed."),
+  ("祈禳禮斗雖然可以轉化命盤中的厄象，安斗的人仍需誠心懺悔、向善，才能加強轉化的力量；否則就像破了的水缸，無論多殷勤加水，依舊漏盡不滿。願世人明悟，共勉之。",
+   "Though Li Dou can transform difficulties, those who take part should also sincerely repent and turn toward goodness, which strengthens the transformation. Otherwise it is like a cracked water jar: however diligently you fill it, it never stays full. May we all understand this and encourage one another."),
+ ]),
+]
+FIRST_H = ' style="margin-top:0"'
+LIDOU_BODY = "".join('<h2 class="subhead"' + (FIRST_H if i==0 else "") + '>' + L(hz,he) + '</h2>' + zh_en(paras([z for z,e in ps]), paras([e for z,e in ps])) for i,(hz,he,ps) in enumerate(LIDOU))
+page("lidou.html", "禮斗法會", "紐約花蓮慈惠堂禮斗法會：每年春、秋兩季啟建祈安禮斗三天大法會，拜請五斗星君消災解厄、植福保泰。", f'''
+{pagehead("點燈法會","Lamps & Ceremonies","禮斗法會","Li Dou Ceremony")}
+<section class="gutter"><div class="container">
+  <div class="prose">{LIDOU_BODY}</div>
+</div></section>
+
+<section class="gutter" style="background:var(--paper-2)"><div class="container grid g2" style="align-items:start">
+  <div>
+    {sec("本堂的禮斗法會", "Li Dou at Our Temple")}
+    <p>{L("本堂每年春、秋兩季，各啟建一次「祈安禮斗三天大法會」。每年日期不同，詳細日期請見報名頁。","Each spring and autumn, the temple holds a three-day Li Dou ceremony for peace and blessings. Dates change every year; please see the registration page for this year's dates.")}</p>
+    <p style="margin-top:18px"><a class="cta big" href="https://nytht.vercel.app/">{L("禮斗報名", "Register for Li Dou")}</a></p>
+    <p class="muted" style="margin-top:10px;font-size:.9rem">{L("也可以來電登記：", "You may also register by phone: ")}<span data-tel class="nowrap"></span></p>
+  </div>
+  <div>
+    {sec("參加須知", "Before You Come")}
+    <ul class="facts">
+      <li>{L("請提前報名，以便辦理登錄疏文。","Please register in advance so your name can be entered in the written petition.")}</li>
+      <li>{L("能親自到場的人，請帶<b>淺色系、有袖上衣一件</b>回堂祭改加持。","If you can attend in person, please bring <b>one light-colored shirt with sleeves</b> to the temple for the blessing.")}</li>
+      <li>{L("用紅紙寫上姓名、生辰、地址，貼在衣領上，以利作業。","Write your name, date and time of birth, and address on red paper and attach it to the collar.")}</li>
+    </ul>
+  </div>
+</div></section>
+{BAND}
+''')
+
 # ---------------------------------------------------------------- 本堂設施（照樓層）
 taisui_now = f"""<div class="taisui-now" id="taisuiNow" hidden>
   <div class="ts-head"><div class="label" id="tsLabel">{L("今年值年太歲","Tai Sui of This Year")}</div>

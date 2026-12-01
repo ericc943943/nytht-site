@@ -78,6 +78,7 @@ const NAV = [
   ]],
   [null, "點燈法會", "Lamps & Ceremonies", [
     ["lamps.html", "點燈祈福", "Lamp Lighting"],
+    ["lidou.html", "禮斗法會", "Li Dou Ceremony"],
     ["calendar.html", "年度行事", "Annual Calendar"],
   ]],
   [null, "本堂訊息", "Temple News", [

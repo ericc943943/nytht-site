@@ -103,7 +103,7 @@ function header(){
       <div class="ddmenu">${kids.map(([h2,z2,e2])=>`<a href="${h2}"${h2===cur?' aria-current="page"':""}>${L(z2,e2)}</a>`).join("")}</div></div>`;
   };
   return `<div class="container gutter">
-    <a class="brand" href="index.html" aria-label="${TEMPLE.nameZh}"><img src="assets/logo.jpg" alt="${TEMPLE.nameZh} ${TEMPLE.nameEn}" width="176" height="40"></a>
+    <a class="brand" href="index.html" aria-label="${TEMPLE.nameZh}"><img src="assets/logo.jpg" alt="${TEMPLE.nameZh} ${TEMPLE.nameEn}" width="194" height="40"></a>
     <nav class="nav" id="nav" aria-label="主選單">${NAV.map(item).join("")}<a class="navcta" href="https://nytht.vercel.app/">${L("線上點燈和法會報名","Lamp & Ceremony Registration")}</a></nav>
     <div class="tools">
       <button class="chipbtn" id="langBtn" type="button" aria-label="切換語言 Switch language">${L("English","繁體中文")}</button>

@@ -152,6 +152,7 @@ page("lamps.html", "點燈祈福", "紐約花蓮慈惠堂點燈祈福：光明�
     <div class="card"><h3>{L("供齋","Food offering")}</h3><div class="price">{L("功德金隨喜","Any amount")}</div>{B("供養十方孤魂。","An offering to wandering souls.","p","muted")}</div>
   </div>
   <p style="margin-top:18px"><a class="cta" href="https://nytht.vercel.app/">{L("法會報名","Register for a ceremony")}</a></p>
+  <p class="pagelink"><a href="calendar.html">{L("年度行事 》》","Annual Calendar 》》")}</a></p>
 </div></section>
 ''')
 
@@ -203,6 +204,8 @@ page("lidou.html", "禮斗法會", "紐約花蓮慈惠堂禮斗法會：每年�
       <li>{L("用紅紙寫上姓名、生辰、地址，貼在衣領上，以利作業。","Write your name, date and time of birth, and address on red paper and attach it to the collar.")}</li>
     </ul>
   </div>
+</div>
+  <p class="pagelink"><a href="calendar.html">{L("年度行事 》》","Annual Calendar 》》")}</a></p>
 </div></section>
 {BAND}
 ''')
@@ -248,11 +251,10 @@ page("visit.html", "各殿位置", "紐約花蓮慈惠堂各殿位置與參拜�
 
 # ---------------------------------------------------------------- 年度行事
 page("calendar.html", "年度行事", "紐約花蓮慈惠堂年度行事。", f'''
-{pagehead("點燈法會","Lamps & Ceremonies","年度行事","Annual Calendar")}
+{pagehead("本堂訊息","Temple News","2027 丁未年 年度行事","2027 Annual Calendar")}
 <section class="gutter"><div class="container">
-  <h2 class="subhead" style="margin-top:0">{L(C.CAL_TITLE, "Major Annual Celebrations")}</h2>
   <div class="tablewrap"><table class="cal">
-    <thead><tr><th>{L("農曆","Lunar date")}</th><th>{L("行事","Event")}</th><th>{L("2027年（丁未年）國曆日期","Dates in 2027")}</th></tr></thead>
+    <thead><tr><th>{L("國曆","Date")}</th><th>{L("農曆","Lunar date")}</th><th>{L("行事","Event")}</th></tr></thead>
     <tbody id="calBody"></tbody>
   </table></div>
   <div class="notice" style="margin-top:24px">{L(C.CAL_NOTE + "<br>2027年清明節為 4/5（一），重陽節為 10/8（五）。", "Every Qingming and Double Ninth Festival, the temple chants scriptures for the ancestors of all devotees. In 2027: Qingming is April 5; Double Ninth is October 8.")}</div>
@@ -292,7 +294,7 @@ FAQ = [
  ]),
  ("點燈與安太歲", "Lamps & Tai Sui", [
   ("請問怎麼知道自己今年是否「犯太歲」？", "How do I know if I clash with this year's Tai Sui?",
-   '生肖和當年的值年太歲相同，叫「值太歲」；相沖的，叫「沖太歲」。依民間習俗，這兩種情況都建議安奉太歲，祈求一整年平安順利。<br>今年的值年太歲可以到<a href="halls.html#taisui">本堂設施・太歲殿</a>查看，想點太歲燈請看<a href="lamps.html#taisui">點燈祈福</a>。',
+   '生肖和當年的值年太歲相同，叫「值太歲」；相沖的，叫「沖太歲」。依民間習俗，這兩種情況都建議安奉太歲，祈求一整年平安順利。<br>今年的值年太歲可以到<a href="halls.html#taisui">各殿神明・太歲殿</a>查看，想點太歲燈請看<a href="lamps.html#taisui">點燈祈福</a>。',
    'If your zodiac sign is the same as the year\'s Tai Sui, or directly opposite it, tradition suggests lighting a Tai Sui lamp for a safe and smooth year.<br>You can look up this year\'s Tai Sui under <a href="halls.html#taisui">Tai Sui Hall</a>, and read about the lamp under <a href="lamps.html#taisui">Lamp Lighting</a>.'),
   ("請問可以幫家人點燈嗎？需要準備哪些資料？", "Can I light lamps for my family? What do I need?",
    "可以的。一張報名表可以填同一個住址的家人，每個人可以點一盞或多盞燈，每盞 $120。<br>報名前請先準備好每一位的姓名和生日，農曆、國曆都可以。",

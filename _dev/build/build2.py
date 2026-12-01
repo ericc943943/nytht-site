@@ -101,7 +101,6 @@ GALLERY_MORE = [
 CAL = [
  ("農曆正月初九", "玉皇上帝聖誕 (點太歲、光明燈)", "1st month, day 9", "Birthday of the Jade Emperor (Tai Sui and Guangming lamps)"),
  ("農曆二月上旬", "春季祈安禮斗法會", "Early 2nd month", "Spring Li Dou Blessing Ceremony"),
- ("農曆二月十六日", "花蓮晉香 (聖地之旅)", "2nd month, day 16", "Pilgrimage to Hualien (journey to the holy site)"),
  ("農曆二月十九日", "觀世音菩薩聖誕", "2nd month, day 19", "Birthday of Guanyin Bodhisattva"),
  ("農曆三月二十三日", "天上聖母聖誕", "3rd month, day 23", "Birthday of Mazu"),
  ("農曆六月初三", "蟠桃聖會", "6th month, day 3", "Peach Banquet Festival"),

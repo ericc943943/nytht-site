@@ -17,7 +17,6 @@ const TEMPLE = {
 const CALENDAR = [
   {m:1,  d:9,  lz:"農曆正月初九", s27:"2027/2/14（日）", zh:"玉皇上帝聖誕 (點太歲燈、光明燈)", en:"Birthday of the Jade Emperor (Tai Sui and Guangming lamps)"},
   {m:2,  lz:"農曆二月上旬", s27:"2027/3/8（一）～3/17（三）之間", approxEn:"Early 2nd month", zh:"春季祈安禮斗法會", en:"Spring Li Dou Blessing Ceremony", key:true},
-  {m:2,  d:16, lz:"農曆二月十六日", s27:"2027/3/23（二）", zh:"花蓮晉香 (聖地之旅)", en:"Pilgrimage to Hualien (journey to the holy site)"},
   {m:2,  d:19, lz:"農曆二月十九日", s27:"2027/3/26（五）", zh:"觀世音菩薩聖誕", en:"Birthday of Guanyin Bodhisattva"},
   {m:3,  d:23, lz:"農曆三月二十三日", s27:"2027/4/29（四）", zh:"天上聖母聖誕", en:"Birthday of Mazu"},
   {m:6,  d:3,  lz:"農曆六月初三", s27:"2027/7/6（二）", zh:"蟠桃聖會", en:"Peach Banquet Festival"},
@@ -79,9 +78,9 @@ const NAV = [
   [null, "點燈法會", "Lamps & Ceremonies", [
     ["lamps.html", "點燈祈福", "Lamp Lighting"],
     ["lidou.html", "禮斗法會", "Li Dou Ceremony"],
-    ["calendar.html", "年度行事", "Annual Calendar"],
   ]],
   [null, "本堂訊息", "Temple News", [
+    ["calendar.html", "年度行事", "Annual Calendar"],
     ["news.html", "最新活動", "Latest Events"],
     ["gallery.html", "活動剪影", "Gallery"],
     ["articles.html", "近期文章", "Recent Articles"],
@@ -160,9 +159,8 @@ function renderUpcoming(){
 function renderCalendar(){
   const el=document.getElementById("calBody"); if(!el) return;
   el.innerHTML = CALENDAR.map(e=>{ const dt=solarOf(e);
-    return `<tr class="${e.key?"key":""}"><td class="lunar">${lunarLabel(e)}</td>
-      <td class="ev"><b>${isEn()?e.en:e.zh}</b>${(isEn()?e.noteEn:e.noteZh)?`<span>${isEn()?e.noteEn:e.noteZh}</span>`:""}</td>
-      <td class="solar">${e.s27||""}</td></tr>`; }).join("");
+    return `<tr class="${e.key?"key":""}"><td class="solar">${e.s27||""}</td><td class="lunar">${lunarLabel(e)}</td>
+      <td class="ev"><b>${isEn()?e.en:e.zh}</b>${(isEn()?e.noteEn:e.noteZh)?`<span>${isEn()?e.noteEn:e.noteZh}</span>`:""}</td></tr>`; }).join("");
 }
 
 

@@ -60,7 +60,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .menubtn{display:block;margin-left:auto}
   .tools .cta{display:none}
 }
-@media (max-width:420px){ .brand img{height:32px} .chipbtn{padding:4px 9px} }
+@media (max-width:480px){ .brand img{height:32px} .chipbtn{padding:4px 9px} .site-header .chipbtn{font-size:13px} .site-header .container{gap:8px} .brand{padding:3px 2px} .menubtn{padding:6px 0 6px 4px} }
+@media (max-width:360px){ .brand img{height:26px} .chipbtn{padding:3px 7px} .site-header .chipbtn{font-size:12px} .tools{gap:4px} }
 
 /* ---------- 頁面標題帶 ---------- */
 .pagehead{background:var(--paper-2);border-bottom:1px solid var(--line);padding-block:44px 36px}

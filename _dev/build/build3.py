@@ -90,8 +90,10 @@ def deity_html(k):
     if d.get("sub"):
         h += '<div class="deitygroup"><span class="dlabel">' + L(*d["sublabel"]) + '</span><ul class="deities sub">' + "".join(f"<li>{L(a,b)}</li>" for a,b in d["sub"]) + "</ul></div>"
     return h
-TIMELINE = [("1991","於法拉盛羅斯福路開堂設教","Temple opens on Roosevelt Avenue, Flushing"),
+TIMELINE = [("1991","何俊忠居士創辦","Founded by Mr. Ho Chun-Chung"),
+            ("1992","創辦人何俊忠居士辭世，由首任堂主何游阿粉女士主持堂務","Founder Mr. Ho Chun-Chung passes away; the first head, Mrs. Ho Yu A-Fen, leads the temple"),
             ("2002","遷至法拉盛大學點大道","Moves to College Point Boulevard"),
+            ("2003","何春燕女士接任堂主（現任）","Ms. Ho Chun-Yen becomes head of the temple (current head)"),
             ("2007","金母揮鸞指示興建宗教文化道場","The Golden Mother instructs that a temple be built"),
             ("2008","於大學點購得建廟用地","Land purchased in College Point"),
             ("2009","建堂動土興工","Construction begins"),

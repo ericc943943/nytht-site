@@ -86,7 +86,7 @@ page("deity.html", "主神簡介", "紐約花蓮慈惠堂主神：無極瑤池�
 <section class="gutter"><div class="container">
   <div class="prose wraptext">
     <h2 class="subhead" style="margin-top:0">{L(C.DEITY_TITLE, "The Golden Mother of the Jasper Pool")}</h2>
-    {wrapimg("jinmu-front.jpg", "瑤池金母 The Golden Mother", "left", 200)}
+    {wrapimg("jinmu-front.jpg", "瑤池金母 The Golden Mother", "left", 340)}
     {zh_en(paras(C.DEITY), deity_en)}
     <h2 class="subhead">{L(C.BAOGAO_TITLE, "Hymn of Praise to the Golden Mother")}</h2>
     <p class="baogao">{"<br>".join(C.BAOGAO)}</p>

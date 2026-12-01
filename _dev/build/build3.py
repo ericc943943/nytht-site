@@ -12,6 +12,9 @@ def B(zh, en, tag="p", cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<{tag}{c}><span class="zh">{zh}</span><span class="en">{en}</span></{tag}>'
 
+# 網站正式網址：換網域時改這裡（分享預覽的圖片和網址要用完整網址）
+SITE_URL = "https://nytht-site.vercel.app"
+
 def page(fname, tzh, desc, body, lunar=False):
     title = "紐約花蓮慈惠堂 – New York Hua Lian Tsu Hui Temple" if fname=="index.html" else f"{tzh} – 紐約花蓮慈惠堂"
     html = f'''<!doctype html>
@@ -21,7 +24,18 @@ def page(fname, tzh, desc, body, lunar=False):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="assets/logo.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="紐約花蓮慈惠堂 New York Hua Lian Tsu Hui Temple">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE_URL}/{'' if fname=='index.html' else fname[:-5]}">
+<meta property="og:image" content="{SITE_URL}/images/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">

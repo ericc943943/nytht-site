@@ -248,7 +248,9 @@ async function renderOpenReg(){
   let st; try{ const r=await fetch(REG_API+"?action=settings"); if(!r.ok) return; st=await r.json(); }catch(e){ return; }
   if(!st || !Array.isArray(st.events)) return;
   const ymd=(()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; })();
-  const eff = it => !it || it.status!=="open" ? "hidden" : it.openFrom && ymd<it.openFrom ? "soon" : it.openTo && ymd>it.openTo ? "ended" : "open";
+  const hm=(()=>{ try{ const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()), g=k=>p.find(x=>x.type===k).value; return `${g("hour")}:${g("minute")}`; }catch(e){ return "00:00"; } })();
+  const cut = it => { const c=it && it.start ? (it.cutoffTime||it.timeFrom||it.timeTo) : ""; return !!c && (ymd>it.start || (ymd===it.start && hm>=c)); };   // 當天線上報名截止
+  const eff = it => !it || it.status!=="open" ? "hidden" : it.openFrom && ymd<it.openFrom ? "soon" : (it.openTo && ymd>it.openTo) || cut(it) ? "ended" : "open";
   const shown = it => ["open","soon"].includes(eff(it));
   const kind = e => ["lidou","huanku"].includes(e.kind) ? e.kind : "fahui";
   const evs = st.events.filter(shown).sort((a,b)=>String(a.start||"9999").localeCompare(String(b.start||"9999")));

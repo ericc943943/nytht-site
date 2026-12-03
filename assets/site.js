@@ -241,7 +241,7 @@ function bottomBar(){
    讀報名系統的設定（跟報名網站同一個網址）；讀不到就保留原本的「點燈報名」「法會報名」兩個按鈕 */
 const REG_URL = "https://register.nytht.org/";
 const REG_API = "https://script.google.com/macros/s/AKfycbyP3IO6tRvLWP8jGegpVef47EHHSx5TBbNuW1Z_18VirJZc9lMVHbHMGWt5PiAyhVQ/exec";
-const REG_SHORT = {"2027-zhongyuan":["普渡法會","Pudu Ceremony","pudu"],"2027-spring-lidou":["春季禮斗","Spring Li Dou","lidou"],"2027-autumn-lidou":["秋季禮斗","Autumn Li Dou","lidou"],
+const REG_SHORT = {"2027-zhongyuan":["母娘法會","Golden Mother Ceremony","pudu"],"2027-spring-lidou":["春季禮斗","Spring Li Dou","lidou"],"2027-autumn-lidou":["秋季禮斗","Autumn Li Dou","lidou"],
   "dimu-huanku":["地母法會","Di Mu's Birthday","dimu"],"tianshe-huanku":["天赦日","Tian She Ri","tianshe"],"kaitianmen-huanku":["開天門","Kai Tian Men","kaitianmen"]};
 async function renderOpenReg(){
   const boxes=document.querySelectorAll("[data-openreg]"); if(!boxes.length) return;

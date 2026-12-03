@@ -567,7 +567,7 @@ main section.quick{padding-block:0}
 /* 頁尾「下一頁」小連結 */
 .pagelink{margin-top:32px;text-align:right;font-weight:600}
 
-/* 首頁報名按鈕（跟著報名系統）：每個一樣大；手機一個一行、滿版 */
-[data-openreg]{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px!important;width:100%}
+/* 首頁報名按鈕（跟著報名系統）：每個一樣大（固定寬度），一列放不下才換行；手機一個一行、滿版 */
+[data-openreg]{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px!important;width:100%}
 [data-openreg] .cta{display:flex;justify-content:center;align-items:center;text-align:center;width:100%;box-sizing:border-box;margin:0}
 @media (max-width:600px){ [data-openreg]{grid-template-columns:1fr} }

@@ -13,7 +13,7 @@ def B(zh, en, tag="p", cls=""):
     return f'<{tag}{c}><span class="zh">{zh}</span><span class="en">{en}</span></{tag}>'
 
 # 網站正式網址：換網域時改這裡（分享預覽的圖片和網址要用完整網址）
-SITE_URL = "https://nytht-site.vercel.app"
+SITE_URL = "https://www.nytht.org"
 
 def page(fname, tzh, desc, body, lunar=False):
     title = "紐約花蓮慈惠堂 – New York Hua Lian Tsu Hui Temple" if fname=="index.html" else f"{tzh} – 紐約花蓮慈惠堂"
@@ -66,8 +66,8 @@ BAND = f'''<section class="band gutter" style="padding-block:0"><div class="cont
   <div>{B("線上點燈和法會報名", "Lamp & Ceremony Registration", "h2")}
     {B("點燈、法會可以線上報名，送出後帶繳費單到堂裡繳交現金。", "Register online, then bring your payment slip to the temple and pay in cash.")}</div>
   <div style="display:flex;flex-wrap:wrap;gap:12px">
-    <a class="cta big" href="https://nytht.vercel.app/">{L("點燈報名", "Lamp lighting")}</a>
-    <a class="cta big ghost" href="https://nytht.vercel.app/">{L("法會報名", "Ceremonies")}</a>
+    <a class="cta big" href="https://register.nytht.org/">{L("點燈報名", "Lamp lighting")}</a>
+    <a class="cta big ghost" href="https://register.nytht.org/">{L("法會報名", "Ceremonies")}</a>
   </div>
 </div></section>'''
 
@@ -125,8 +125,8 @@ index_body = f'''
     {B("本堂奉祀瑤池金母，信徒尊稱「母娘」。自金母聖鸞降駕花蓮吉安以來，母娘信仰在台灣廣為流傳，奉祀母娘的宮堂多以「慈惠堂」為名。", "The temple is dedicated to the Golden Mother of the Jasper Pool, lovingly called Mu Niang. Since her manifestation in Ji'an, Hualien, her faith has spread widely across Taiwan, and many of her temples are named Tsu Hui Tang (慈惠堂).", "p", "lead")}
     <p class="lead"><a href="history.html">{L("紐約花蓮慈惠堂由來 》》", "Our history 》》")}</a></p>
     <div class="actions">
-      <a class="cta big" href="https://nytht.vercel.app/">{L("點燈報名", "Lamp lighting")}</a>
-      <a class="cta big ghost" href="https://nytht.vercel.app/">{L("法會報名", "Ceremonies")}</a>
+      <a class="cta big" href="https://register.nytht.org/">{L("點燈報名", "Lamp lighting")}</a>
+      <a class="cta big ghost" href="https://register.nytht.org/">{L("法會報名", "Ceremonies")}</a>
     </div>
   </div>
 </div></section>
@@ -134,7 +134,7 @@ index_body = f'''
 <section class="quick"><div class="container gutter">
   <div class="quickinfo"><div class="today" id="today"></div><div class="today" id="taisuiToday"></div></div>
   <nav class="tiles" aria-label="服務項目 Services">
-    <a class="tile" href="lamps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 3.5 4.5 5.5 4.5 9a4.5 4.5 0 0 1-9 0c0-3.5 2-5.5 4.5-9z"/><path d="M8 20h8"/></svg>{L("點燈祈福","Lamp Lighting")}</a><a class="tile" href="https://nytht.vercel.app/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>{L("法會報名","Ceremonies")}</a><a class="tile" href="lamps.html#taisui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>{L("太歲燈","Tai Sui Lamp")}</a><a class="tile" href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>{L("交通資訊","Directions")}</a>
+    <a class="tile" href="lamps.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 3.5 4.5 5.5 4.5 9a4.5 4.5 0 0 1-9 0c0-3.5 2-5.5 4.5-9z"/><path d="M8 20h8"/></svg>{L("點燈祈福","Lamp Lighting")}</a><a class="tile" href="https://register.nytht.org/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>{L("法會報名","Ceremonies")}</a><a class="tile" href="lamps.html#taisui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>{L("太歲燈","Tai Sui Lamp")}</a><a class="tile" href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>{L("交通資訊","Directions")}</a>
   </nav>
 </div></section>
 
@@ -166,7 +166,7 @@ index_body = f'''
     </div>
     {B("每盞 $120。凡點太歲燈、光明燈、文昌燈、財神燈的信眾，本堂於每月農曆初一、十五誦經上疏。", "$120 per lamp. On the 1st and 15th of every lunar month the temple chants scriptures and presents prayers for all lamp holders.", "p", "muted")}
     <div style="display:flex;flex-wrap:wrap;gap:10px">
-      <a class="cta" href="https://nytht.vercel.app/">{L("點燈報名", "Register")}</a>
+      <a class="cta" href="https://register.nytht.org/">{L("點燈報名", "Register")}</a>
       <a class="cta ghost" href="lamps.html">{L("點燈祈福", "Lamp lighting")}</a>
     </div>
   </div>
@@ -306,7 +306,7 @@ page("lamps.html", "點燈祈福", "紐約花蓮慈惠堂點燈祈福：安太�
       <li><div class="when">2</div><div class="what">{L("送出後畫面會出現繳費單，請截圖或列印。", "A payment slip appears when you submit. Save a screenshot or print it.")}</div></li>
       <li><div class="when">3</div><div class="what">{L("帶著繳費單到堂裡繳交現金，告知報名編號即可。", "Bring the slip to the temple and pay in cash.")}</div></li>
     </ol>
-    <p style="margin-top:18px"><a class="cta big" href="https://nytht.vercel.app/">{L("點燈報名", "Register for a lamp")}</a></p>
+    <p style="margin-top:18px"><a class="cta big" href="https://register.nytht.org/">{L("點燈報名", "Register for a lamp")}</a></p>
     <p class="muted" style="margin-top:10px;font-size:.9rem">{L("也可以來電登記：", "You may also register by phone: ")}<span data-tel class="nowrap"></span></p>
   </div>
 </div></section>
@@ -318,7 +318,7 @@ page("lamps.html", "點燈祈福", "紐約花蓮慈惠堂點燈祈福：安太�
     <div class="card"><h3>{L("祈福消災點燈 - 蓮花福慧燈","Lotus Lamp")}</h3><div class="price">{L("每位 $60","$60 per person")}</div></div>
     <div class="card"><h3>{L("供齋","Food offering")}</h3><div class="price">{L("功德金隨喜","Any amount")}</div>{B("供養十方孤魂。","An offering to wandering souls.","p","muted")}</div>
   </div>
-  <p style="margin-top:18px"><a class="cta" href="https://nytht.vercel.app/">{L("法會報名","Register for a ceremony")}</a></p>
+  <p style="margin-top:18px"><a class="cta" href="https://register.nytht.org/">{L("法會報名","Register for a ceremony")}</a></p>
 </div></section>
 ''')
 

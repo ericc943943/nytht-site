@@ -139,7 +139,7 @@ page("lamps.html", "點燈祈福", "紐約花蓮慈惠堂點燈祈福：光明�
       <li><div class="when">2</div><div class="what">{L("送出後畫面會出現繳費單，請截圖或列印。", "A payment slip appears when you submit. Save a screenshot or print it.")}</div></li>
       <li><div class="when">3</div><div class="what">{L("帶著繳費單到堂裡繳交現金，告知報名編號即可。", "Bring the slip to the temple and pay in cash.")}</div></li>
     </ol>
-    <p style="margin-top:18px"><a class="cta big" href="https://register.nytht.org/">{L("點燈報名", "Register for a lamp")}</a></p>
+    <p style="margin-top:18px"><a class="cta big" href="https://register.nytht.org/?tab=lamp">{L("點燈報名", "Register for a lamp")}</a></p>
     <p class="muted" style="margin-top:10px;font-size:.9rem">{L("也可以來電登記：", "You may also register by phone: ")}<span data-tel class="nowrap"></span></p>
   </div>
 </div></section>
@@ -151,7 +151,7 @@ page("lamps.html", "點燈祈福", "紐約花蓮慈惠堂點燈祈福：光明�
     <div class="card"><h3>{L("祈福消災點燈 - 蓮花福慧燈","Lotus Lamp")}</h3><div class="price">{L("每位 $60","$60 per person")}</div></div>
     <div class="card"><h3>{L("供齋","Food offering")}</h3><div class="price">{L("功德金隨喜","Any amount")}</div>{B("供養十方孤魂。","An offering to wandering souls.","p","muted")}</div>
   </div>
-  <p style="margin-top:18px"><a class="cta" href="https://register.nytht.org/">{L("法會報名","Register for a ceremony")}</a></p>
+  <p style="margin-top:18px"><a class="cta" href="https://register.nytht.org/?tab=fahui">{L("法會報名","Register for a ceremony")}</a></p>
   <p class="pagelink"><a href="calendar.html">{L("年度行事 》》","Annual Calendar 》》")}</a></p>
 </div></section>
 ''')
@@ -193,7 +193,7 @@ page("lidou.html", "禮斗法會", "紐約花蓮慈惠堂禮斗法會：每年�
   <div>
     {sec("本堂的禮斗法會", "Li Dou at Our Temple")}
     <p>{L("本堂每年春、秋兩季，各啟建一次「祈安禮斗三天大法會」。每年日期不同，詳細日期請見報名頁。","Each spring and autumn, the temple holds a three-day Li Dou ceremony for peace and blessings. Dates change every year; please see the registration page for this year's dates.")}</p>
-    <p style="margin-top:18px"><a class="cta big" href="https://register.nytht.org/">{L("禮斗報名", "Register for Li Dou")}</a></p>
+    <p style="margin-top:18px"><a class="cta big" href="https://register.nytht.org/?tab=lidou">{L("禮斗報名", "Register for Li Dou")}</a></p>
     <p class="muted" style="margin-top:10px;font-size:.9rem">{L("也可以來電登記：", "You may also register by phone: ")}<span data-tel class="nowrap"></span></p>
   </div>
   <div>

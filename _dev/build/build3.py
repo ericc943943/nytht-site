@@ -65,9 +65,9 @@ def sec(zh, en, small_zh="", small_en=""):
 BAND = f'''<section class="band gutter" style="padding-block:0"><div class="container">
   <div>{B("線上點燈和法會報名", "Lamp & Ceremony Registration", "h2")}
     {B("點燈、法會可以線上報名，送出後帶繳費單到堂裡繳交現金。", "Register online, then bring your payment slip to the temple and pay in cash.")}</div>
-  <div style="display:flex;flex-wrap:wrap;gap:12px">
-    <a class="cta big" href="https://register.nytht.org/">{L("點燈報名", "Lamp lighting")}</a>
-    <a class="cta big ghost" href="https://register.nytht.org/">{L("法會報名", "Ceremonies")}</a>
+  <div style="display:flex;flex-wrap:wrap;gap:12px" data-openreg>
+    <a class="cta big" href="https://register.nytht.org/?tab=lamp">{L("點燈報名", "Lamp lighting")}</a>
+    <a class="cta big ghost" href="https://register.nytht.org/?tab=fahui">{L("法會報名", "Ceremonies")}</a>
   </div>
 </div></section>'''
 
@@ -124,9 +124,9 @@ index_body = f'''
     {B("紐約花蓮慈惠堂位於皇后區大學點，1991年由何俊忠居士創辦。歷經老堂主何游阿粉女士十多年的耕耘，以及現任堂主何春燕女士的接續努力，才有今日莊嚴的道場。", "Located in College Point, Queens, New York Hua Lian Tsu Hui Temple was founded in 1991 by Mr. Ho Chun-Chung. Through more than ten years of devoted work by the former head, Mrs. Ho Yu A-Fen, and the continued efforts of the current head, Ms. Ho Chun-Yen, the temple has become the dignified place of worship it is today.", "p", "lead")}
     {B("本堂奉祀瑤池金母，信徒尊稱「母娘」。自金母聖鸞降駕花蓮吉安以來，母娘信仰在台灣廣為流傳，奉祀母娘的宮堂多以「慈惠堂」為名。", "The temple is dedicated to the Golden Mother of the Jasper Pool, lovingly called Mu Niang. Since her manifestation in Ji'an, Hualien, her faith has spread widely across Taiwan, and many of her temples are named Tsu Hui Tang (慈惠堂).", "p", "lead")}
     <p class="lead"><a href="history.html">{L("紐約花蓮慈惠堂由來 》》", "Our history 》》")}</a></p>
-    <div class="actions">
-      <a class="cta big" href="https://register.nytht.org/">{L("點燈報名", "Lamp lighting")}</a>
-      <a class="cta big ghost" href="https://register.nytht.org/">{L("法會報名", "Ceremonies")}</a>
+    <div class="actions" data-openreg>
+      <a class="cta big" href="https://register.nytht.org/?tab=lamp">{L("點燈報名", "Lamp lighting")}</a>
+      <a class="cta big ghost" href="https://register.nytht.org/?tab=fahui">{L("法會報名", "Ceremonies")}</a>
     </div>
   </div>
 </div></section>
@@ -166,7 +166,7 @@ index_body = f'''
     </div>
     {B("每盞 $120。凡點太歲燈、光明燈、文昌燈、財神燈的信眾，本堂於每月農曆初一、十五誦經上疏。", "$120 per lamp. On the 1st and 15th of every lunar month the temple chants scriptures and presents prayers for all lamp holders.", "p", "muted")}
     <div style="display:flex;flex-wrap:wrap;gap:10px">
-      <a class="cta" href="https://register.nytht.org/">{L("點燈報名", "Register")}</a>
+      <a class="cta" href="https://register.nytht.org/?tab=lamp">{L("點燈報名", "Register")}</a>
       <a class="cta ghost" href="lamps.html">{L("點燈祈福", "Lamp lighting")}</a>
     </div>
   </div>
@@ -306,7 +306,7 @@ page("lamps.html", "點燈祈福", "紐約花蓮慈惠堂點燈祈福：安太�
       <li><div class="when">2</div><div class="what">{L("送出後畫面會出現繳費單，請截圖或列印。", "A payment slip appears when you submit. Save a screenshot or print it.")}</div></li>
       <li><div class="when">3</div><div class="what">{L("帶著繳費單到堂裡繳交現金，告知報名編號即可。", "Bring the slip to the temple and pay in cash.")}</div></li>
     </ol>
-    <p style="margin-top:18px"><a class="cta big" href="https://register.nytht.org/">{L("點燈報名", "Register for a lamp")}</a></p>
+    <p style="margin-top:18px"><a class="cta big" href="https://register.nytht.org/?tab=lamp">{L("點燈報名", "Register for a lamp")}</a></p>
     <p class="muted" style="margin-top:10px;font-size:.9rem">{L("也可以來電登記：", "You may also register by phone: ")}<span data-tel class="nowrap"></span></p>
   </div>
 </div></section>
@@ -318,7 +318,7 @@ page("lamps.html", "點燈祈福", "紐約花蓮慈惠堂點燈祈福：安太�
     <div class="card"><h3>{L("祈福消災點燈 - 蓮花福慧燈","Lotus Lamp")}</h3><div class="price">{L("每位 $60","$60 per person")}</div></div>
     <div class="card"><h3>{L("供齋","Food offering")}</h3><div class="price">{L("功德金隨喜","Any amount")}</div>{B("供養十方孤魂。","An offering to wandering souls.","p","muted")}</div>
   </div>
-  <p style="margin-top:18px"><a class="cta" href="https://register.nytht.org/">{L("法會報名","Register for a ceremony")}</a></p>
+  <p style="margin-top:18px"><a class="cta" href="https://register.nytht.org/?tab=fahui">{L("法會報名","Register for a ceremony")}</a></p>
 </div></section>
 ''')
 

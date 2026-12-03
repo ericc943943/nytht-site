@@ -236,6 +236,40 @@ function bottomBar(){
   if(q==="en"||(!q&&saved==="en")) document.documentElement.lang="en";
   if(read("tsuhui-big")) document.documentElement.classList.add("big");
 })();
+
+/* ---------- 首頁「報名」按鈕跟著報名系統：開放中的項目一項一個按鈕，連到報名網站那一個分頁 ----------
+   讀報名系統的設定（跟報名網站同一個網址）；讀不到就保留原本的「點燈報名」「法會報名」兩個按鈕 */
+const REG_URL = "https://register.nytht.org/";
+const REG_API = "https://script.google.com/macros/s/AKfycbyP3IO6tRvLWP8jGegpVef47EHHSx5TBbNuW1Z_18VirJZc9lMVHbHMGWt5PiAyhVQ/exec";
+const REG_SHORT = {"2027-zhongyuan":["普渡法會","Pudu Ceremony","pudu"],"2027-spring-lidou":["春季禮斗","Spring Li Dou","lidou"],"2027-autumn-lidou":["秋季禮斗","Autumn Li Dou","lidou"],
+  "dimu-huanku":["地母法會","Di Mu's Birthday","dimu"],"tianshe-huanku":["天赦日","Tian She Ri","tianshe"],"kaitianmen-huanku":["開天門","Kai Tian Men","kaitianmen"]};
+async function renderOpenReg(){
+  const boxes=document.querySelectorAll("[data-openreg]"); if(!boxes.length) return;
+  let st; try{ const r=await fetch(REG_API+"?action=settings"); if(!r.ok) return; st=await r.json(); }catch(e){ return; }
+  if(!st || !Array.isArray(st.events)) return;
+  const ymd=(()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; })();
+  const eff = it => !it || it.status!=="open" ? "hidden" : it.openFrom && ymd<it.openFrom ? "soon" : it.openTo && ymd>it.openTo ? "ended" : "open";
+  const shown = it => ["open","soon"].includes(eff(it));
+  const kind = e => ["lidou","huanku"].includes(e.kind) ? e.kind : "fahui";
+  const evs = st.events.filter(shown).sort((a,b)=>String(a.start||"9999").localeCompare(String(b.start||"9999")));
+  const fahui = evs.filter(e=>kind(e)==="fahui");
+  const btns=[];
+  if(shown(st.lamp)) btns.push([`${REG_URL}?tab=lamp`, "點燈報名", "Lamp lighting"]);
+  const seen=new Set();
+  evs.forEach(e=>{
+    const k=kind(e), S=REG_SHORT[e.id];
+    // 報名網站的分頁：禮斗一個、法會一個（只有普渡一場時叫 pudu）、地母／天赦日／開天門各一個
+    const tab = k==="lidou" ? "lidou" : k==="huanku" ? (S?S[2]:"events") : (fahui.length===1 && e.id==="2027-zhongyuan" ? "pudu" : "events");
+    if(seen.has(tab)) return; seen.add(tab);
+    const many = (k==="lidou" && evs.filter(x=>kind(x)==="lidou").length>1) || (k==="fahui" && fahui.length>1);
+    const zh = many ? (k==="lidou"?"禮斗":"法會") : ((e.short||"").trim() || (S?S[0]:e.name));
+    const en = many ? (k==="lidou"?"Li Dou":"Ceremonies") : (S?S[1]:(e.short||e.name));
+    btns.push([`${REG_URL}?tab=${tab}`, zh+"報名", en]);
+  });
+  if(!btns.length) return;
+  const esc = x => String(x).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  boxes.forEach(b=>{ b.innerHTML = btns.map(([h,zh,en],i)=>`<a class="cta big${i?" ghost":""}" href="${esc(h)}">${L(esc(zh),esc(en))}</a>`).join("\n"); });
+}
 document.addEventListener("DOMContentLoaded", ()=>{
   const h=document.querySelector(".site-header"); if(h) h.innerHTML=header();
   const f=document.querySelector(".site-footer"); if(f) f.innerHTML=footer();
@@ -261,6 +295,6 @@ document.addEventListener("DOMContentLoaded", ()=>{
   /* 網址帶 #參拜順序（或 #order）時，直接顯示參拜順序 */
   const hs=decodeURIComponent(location.hash.slice(1));
   if(hs==="參拜順序"||hs==="order"){ const w=document.querySelector(".fp-wrap"); if(w){ w.classList.add("nums"); const b=w.querySelector(".fp-routebtn"); if(b) b.setAttribute("aria-pressed","true"); w.scrollIntoView({block:"start"}); } }
-  wireImages(); renderToday(); renderUpcoming(); renderCalendar(); renderTaisui(); bottomBar();
+  wireImages(); renderToday(); renderUpcoming(); renderCalendar(); renderTaisui(); bottomBar(); renderOpenReg();
 });
 document.addEventListener("langchange", ()=>{ renderToday(); renderUpcoming(); renderCalendar(); });
